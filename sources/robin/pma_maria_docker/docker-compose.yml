@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mariadb:11.3.2-jammy
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: compta
+      # MYSQL_USER: user
+      # MYSQL_PASSWORD: password
+    ports:
+      - 3307:3306
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.1-apache
+    ports:
+      - 8070:80
+    environment:
+      PMA_HOST: db
+
+volumes:
+  db_data:

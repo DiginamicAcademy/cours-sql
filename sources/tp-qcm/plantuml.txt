@@ -1,0 +1,27 @@
+@startuml
+
+entity Etudiants {
+    +id : INT [PK]
+    --
+    nom : VARCHAR(100)
+    date_naissance : DATE
+}
+
+entity Cours {
+    +id : INT [PK]
+    --
+    titre : VARCHAR(100)
+    code_cours : VARCHAR(10)
+}
+
+entity Inscriptions {
+    +etudiant_id : INT [PK, FK]
+    +cours_id : INT [PK, FK]
+    --
+    date_inscription : DATE
+}
+
+Etudiants ||..o{ Inscriptions
+Cours ||..o{ Inscriptions
+
+@enduml
